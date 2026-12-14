@@ -10,6 +10,13 @@ workflows:
     scripts:
       - name: Paketleri indir
         script: flutter pub get
+      - name: Apple ile Giriş yetkisini kaldır (yalnızca bu yan yükleme derlemesi)
+        # Ücretsiz Apple ID ile Sideloadly imzası com.apple.developer.applesignin
+        # yetkisini desteklemez; yetki kalırsa iOS uygulamayı açılışta kapatır.
+        # Depodaki proje dosyası değişmez, mağaza derlemesi yetkiyle kalır.
+        script: |
+          sed -i '' '/CODE_SIGN_ENTITLEMENTS = Runner\/Runner.entitlements;/d' ios/Runner.xcodeproj/project.pbxproj
+          ! grep -q CODE_SIGN_ENTITLEMENTS ios/Runner.xcodeproj/project.pbxproj
       - name: iOS derle (imzasız)
         script: flutter build ios --release --no-codesign
       - name: IPA paketle
@@ -17,6 +24,9 @@ workflows:
           rm -rf Payload fitdesk.ipa
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
+          # Gömülü imza/yetki kalmasın; Sideloadly kendi imzasını atar.
+          codesign --remove-signature Payload/Runner.app || true
+          find Payload/Runner.app -name '*.xcent' -delete
           zip -qry fitdesk.ipa Payload
     artifacts:
       - fitdesk.ipa
