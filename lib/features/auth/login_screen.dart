@@ -125,11 +125,21 @@ class _LoginScreenState extends State<LoginScreen> with AuthFormState {
         const SizedBox(height: 20),
         const OrDivider(),
         const SizedBox(height: 20),
+        if (appleSignInSupported) ...[
+          AppleSignInButton(
+            loading: appleBusy,
+            onPressed: anyBusy ? null : signInWithApple,
+          ),
+          const SizedBox(height: 12),
+        ],
         GoogleSignInButton(
           loading: googleBusy,
           onPressed: anyBusy ? null : signInWithGoogle,
         ),
         const SizedBox(height: 20),
+        // Google/Apple ile ilk giriş de hesap açar.
+        const LegalConsentNote(),
+        const SizedBox(height: 8),
         AuthSwitchPrompt(
           question: 'Hesabın yok mu?',
           action: 'Kayıt ol',

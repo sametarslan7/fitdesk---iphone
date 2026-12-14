@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitDesk</title>
+<meta name="description" content="FitDesk yasal metinler ve destek">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>:root {
+  --bg: #f9faf6;
+  --card: #ffffff;
+  --text: #1a1c1a;
+  --muted: #414943;
+  --line: #c0c9c1;
+  --primary: #003621;
+  --link: #006c49;
+  --chip: #edeeea;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111412;
+    --card: #1a1e1b;
+    --text: #e2e3df;
+    --muted: #c0c9c1;
+    --line: #3a423c;
+    --primary: #b9efcf;
+    --link: #6cf8bb;
+    --chip: #232824;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--link); overflow-wrap: anywhere; }
+.top {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+nav a[aria-current="page"] { background: var(--primary); color: var(--bg); }
+main {
+  max-width: 760px;
+  margin: 12px auto;
+  padding: 8px 24px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+@media (max-width: 792px) {
+  main { margin: 12px 16px; padding: 4px 18px 18px; }
+}
+h1 { color: var(--primary); font-size: 1.7rem; line-height: 1.25; margin: 24px 0 8px; }
+h2 { color: var(--primary); font-size: 1.15rem; margin: 28px 0 6px; }
+p, li { color: var(--text); }
+ul, ol { padding-left: 1.3em; }
+li { margin: 4px 0; }
+.cards { list-style: none; padding: 0; display: grid; gap: 10px; }
+.cards a {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28"><span>FitDesk</span></a>
+  <nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım Koşulları</a><a href="/saglik">Sağlık Uyarısı</a><a href="/hesap-silme">Hesap Silme</a></nav>
+</header>
+<main>
+<h1>FitDesk</h1>
+<p>Masa başı çalışanlar için mola hatırlatıcısı ve kısa esneme, postür ve nefes egzersizleri.</p>
+<ul class="cards">
+<li><a href="/gizlilik">Gizlilik</a></li>
+<li><a href="/kosullar">Kullanım Koşulları</a></li>
+<li><a href="/saglik">Sağlık Uyarısı</a></li>
+<li><a href="/hesap-silme">Hesap Silme</a></li>
+</ul>
+<p>Soruların ve destek için: <a href="mailto:fitdesktr@gmail.com">fitdesktr@gmail.com</a></p>
+</main>
+<footer>FitDesk · Samet Arslan · <a href="mailto:fitdesktr@gmail.com">fitdesktr@gmail.com</a></footer>
+</body>
+</html>

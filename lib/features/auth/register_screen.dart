@@ -114,6 +114,15 @@ class _RegisterScreenState extends State<RegisterScreen> with AuthFormState {
           const SizedBox(height: 20),
           const OrDivider(),
           const SizedBox(height: 20),
+          if (appleSignInSupported) ...[
+            AppleSignInButton(
+              loading: appleBusy,
+              onPressed: anyBusy
+                  ? null
+                  : () => signInWithApple(fromRegister: true),
+            ),
+            const SizedBox(height: 12),
+          ],
           GoogleSignInButton(
             loading: googleBusy,
             onPressed: anyBusy
@@ -121,6 +130,8 @@ class _RegisterScreenState extends State<RegisterScreen> with AuthFormState {
                 : () => signInWithGoogle(fromRegister: true),
           ),
           const SizedBox(height: 20),
+          const LegalConsentNote(),
+          const SizedBox(height: 8),
           AuthSwitchPrompt(
             question: 'Zaten hesabın var mı?',
             action: 'Giriş yap',

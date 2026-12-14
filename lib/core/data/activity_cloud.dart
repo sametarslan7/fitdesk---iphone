@@ -15,18 +15,24 @@ abstract class ActivityCloud {
 
   /// Aynı kayıt (egzersiz + an) iki kez yazılırsa tek kayıt kalır.
   Future<void> addAll(List<ActivityRecord> records);
+
+  /// Hesabın buluttaki tüm verisini siler (hesap silinirken). Sunucuya
+  /// ulaşılamazsa hata verir; çevrimdışı kuyruğa bırakılmaz.
+  Future<void> deleteAll();
 }
 
 /// `users/{uid}/activity/{an_egzersiz}` belgeleri. Belge kimliği kayıttan
 /// türetildiği için yeniden deneme ve cihazdan aktarım çift kayıt üretmez.
 class FirestoreActivityCloud implements ActivityCloud {
   FirestoreActivityCloud(String uid)
-    : _collection = FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .collection('activity');
+    : _user = FirebaseFirestore.instance.collection('users').doc(uid);
 
-  final CollectionReference<Map<String, dynamic>> _collection;
+  final DocumentReference<Map<String, dynamic>> _user;
+
+  CollectionReference<Map<String, dynamic>> get _collection =>
+      _user.collection('activity');
+
+  static const _timeout = Duration(seconds: 20);
 
   static String _docId(ActivityRecord r) =>
       '${r.at.millisecondsSinceEpoch}_${r.exerciseId}';
@@ -55,6 +61,22 @@ class FirestoreActivityCloud implements ActivityCloud {
         });
       }
       await batch.commit();
+    }
+  }
+
+  @override
+  Future<void> deleteAll() async {
+    // Sunucudan okunur: çevrimdışıyken önbellekle eksik silme yapılmasın.
+    final snapshot = await _collection
+        .get(const GetOptions(source: Source.server))
+        .timeout(_timeout);
+    final refs = [for (final doc in snapshot.docs) doc.reference, _user];
+    for (var i = 0; i < refs.length; i += 500) {
+      final batch = FirebaseFirestore.instance.batch();
+      for (final ref in refs.skip(i).take(500)) {
+        batch.delete(ref);
+      }
+      await batch.commit().timeout(_timeout);
     }
   }
 }

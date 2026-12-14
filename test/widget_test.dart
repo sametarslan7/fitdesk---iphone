@@ -451,7 +451,21 @@ void main() {
     await tester.tap(find.text('aç'));
     await tester.pumpAndSettle();
 
+    // İlk egzersizden önce sağlık uyarısı; kapatılırsa seans açılmaz.
+    expect(find.text('Başlamadan önce'), findsOneWidget);
+    await tester.tapAt(const Offset(200, 20));
+    await tester.pumpAndSettle();
+    expect(find.text('Egzersiz Bilgisi'), findsNothing);
+
+    await tester.tap(find.text('aç'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Anladım, başlayalım'));
+    await tester.pumpAndSettle();
     expect(find.text('Egzersiz Bilgisi'), findsOneWidget);
+    expect(
+      (await SharedPreferences.getInstance()).getBool('health_notice_accepted'),
+      isTrue,
+    );
     expect(find.text('Nasıl Uygulanır?'), findsOneWidget);
 
     await tester.tap(find.text('Başla'));

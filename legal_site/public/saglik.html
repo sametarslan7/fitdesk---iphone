@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlık Uyarısı · FitDesk</title>
+<meta name="description" content="FitDesk Sağlık Uyarısı">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>:root {
+  --bg: #f9faf6;
+  --card: #ffffff;
+  --text: #1a1c1a;
+  --muted: #414943;
+  --line: #c0c9c1;
+  --primary: #003621;
+  --link: #006c49;
+  --chip: #edeeea;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111412;
+    --card: #1a1e1b;
+    --text: #e2e3df;
+    --muted: #c0c9c1;
+    --line: #3a423c;
+    --primary: #b9efcf;
+    --link: #6cf8bb;
+    --chip: #232824;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--link); overflow-wrap: anywhere; }
+.top {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+nav a[aria-current="page"] { background: var(--primary); color: var(--bg); }
+main {
+  max-width: 760px;
+  margin: 12px auto;
+  padding: 8px 24px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+@media (max-width: 792px) {
+  main { margin: 12px 16px; padding: 4px 18px 18px; }
+}
+h1 { color: var(--primary); font-size: 1.7rem; line-height: 1.25; margin: 24px 0 8px; }
+h2 { color: var(--primary); font-size: 1.15rem; margin: 28px 0 6px; }
+p, li { color: var(--text); }
+ul, ol { padding-left: 1.3em; }
+li { margin: 4px 0; }
+.cards { list-style: none; padding: 0; display: grid; gap: 10px; }
+.cards a {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28"><span>FitDesk</span></a>
+  <nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım Koşulları</a><a href="/saglik" aria-current="page">Sağlık Uyarısı</a><a href="/hesap-silme">Hesap Silme</a></nav>
+</header>
+<main>
+<h1>Sağlık Uyarısı</h1>
+<p>Son güncelleme: 7 Aralık 2026</p>
+<p>FitDesk'teki esneme, postür ve nefes egzersizleri masa başı çalışanlar için hazırlanmış, genel bilgilendirme amaçlı içeriklerdir.</p>
+<h2>Tıbbi tavsiye değildir</h2>
+<p>FitDesk bir sağlık hizmeti ya da tıbbi cihaz değildir. Hiçbir hastalığı teşhis etmez, tedavi etmez ya da önlemez. İçerikler doktor, fizyoterapist ya da başka bir sağlık uzmanının önerisinin yerine geçmez.</p>
+<h2>Başlamadan önce bir uzmana danış</h2>
+<p>Aşağıdaki durumlardan biri sende varsa egzersizlere başlamadan önce doktoruna danış:</p>
+<ul><li>Boyun, sırt, bel, omuz, bilek ya da başka bir eklemde süregelen ağrı, fıtık veya sakatlık</li><li>Yakın zamanda geçirilmiş bir ameliyat ya da yaralanma</li><li>Kalp, tansiyon ya da dolaşım sorunları</li><li>Baş dönmesi veya denge sorunları</li><li>Hamilelik</li><li>Hareket etmeni kısıtlayan herhangi bir sağlık durumu</li></ul>
+<h2>Egzersiz yaparken</h2>
+<ul><li>Hareketleri yavaş ve kontrollü yap, kendini zorlama.</li><li>Hafif bir gerilme hissi normaldir. <strong>Ağrı normal değildir.</strong></li><li>Ağrı, uyuşma, karıncalanma, baş dönmesi ya da nefes darlığı hissedersen hemen dur. Şikâyetin geçmezse bir sağlık uzmanına başvur.</li><li>Egzersizleri güvenli bir ortamda yap. Tekerlekli bir ofis sandalyesinde oturuyorsan dengeni koru, çevrende çarpabileceğin bir şey olmadığından emin ol.</li></ul>
+<h2>Sorumluluk</h2>
+<p>Egzersizleri kendi sorumluluğunda ve kendi sınırlarını gözeterek yaparsın. Yürürlükteki mevzuatın izin verdiği ölçüde, egzersizlerin yanlış ya da aşırı uygulanmasından doğan sonuçlardan FitDesk sorumlu tutulamaz.</p>
+<p>Soruların için: <a href="mailto:fitdesktr@gmail.com">fitdesktr@gmail.com</a></p>
+</main>
+<footer>FitDesk · Samet Arslan · <a href="mailto:fitdesktr@gmail.com">fitdesktr@gmail.com</a></footer>
+</body>
+</html>

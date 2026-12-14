@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/layout/responsive.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/text_utils.dart';
+import '../../legal/legal_document_screen.dart';
 
 /// Tablette form aşırı yayılmasın.
 const _maxFormWidth = 440.0;
@@ -393,6 +395,59 @@ class GoogleSignInButton extends StatelessWidget {
   }
 }
 
+/// Apple'ın tasarım kurallarına uygun siyah "Apple ile devam et" düğmesi;
+/// Google düğmesiyle aynı boyutta ve onun üstünde durur.
+class AppleSignInButton extends StatelessWidget {
+  const AppleSignInButton({
+    super.key,
+    required this.onPressed,
+    this.loading = false,
+  });
+
+  final VoidCallback? onPressed;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(56),
+        shape: const StadiumBorder(),
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        // Başka bir giriş sürerken de siyah kalsın, yalnızca soluklaşsın.
+        disabledBackgroundColor: Colors.black.withValues(alpha: 0.4),
+        disabledForegroundColor: Colors.white.withValues(alpha: 0.8),
+        textStyle: Theme.of(
+          context,
+        ).textTheme.labelLarge?.copyWith(fontSize: 16),
+      ),
+      child: loading
+          ? const SizedBox.square(
+              dimension: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Colors.white,
+              ),
+            )
+          : const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.apple, size: 22),
+                SizedBox(width: 10),
+                Flexible(
+                  child: Text(
+                    'Apple ile devam et',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
 /// "Hesabın yok mu? Kayıt ol" gibi alt satır.
 class AuthSwitchPrompt extends StatelessWidget {
   const AuthSwitchPrompt({
@@ -429,6 +484,68 @@ class AuthSwitchPrompt extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Kayıt ve Google girişinin altındaki bilgilendirme: hesap açan kişi
+/// Kullanım Koşulları'nı kabul eder, Aydınlatma Metni'ne yönlendirilir.
+/// Bağlantılar metni uygulamanın içinde açar.
+class LegalConsentNote extends StatefulWidget {
+  const LegalConsentNote({super.key});
+
+  @override
+  State<LegalConsentNote> createState() => _LegalConsentNoteState();
+}
+
+class _LegalConsentNoteState extends State<LegalConsentNote> {
+  late final _terms = TapGestureRecognizer()
+    ..onTap = () => _open(LegalDocument.terms);
+  late final _privacy = TapGestureRecognizer()
+    ..onTap = () => _open(LegalDocument.privacy);
+
+  void _open(LegalDocument document) =>
+      Navigator.of(context).push(LegalDocumentScreen.route(document));
+
+  @override
+  void dispose() {
+    _terms.dispose();
+    _privacy.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const link = TextStyle(
+      color: AppColors.secondary,
+      fontWeight: FontWeight.w700,
+      decoration: TextDecoration.underline,
+      decorationColor: AppColors.secondary,
+    );
+
+    return Text.rich(
+      TextSpan(
+        children: [
+          const TextSpan(text: 'Devam ederek '),
+          TextSpan(text: 'Kullanım Koşulları', style: link, recognizer: _terms),
+          const TextSpan(
+            text:
+                '’nı kabul etmiş olursun. Kişisel verilerinin nasıl '
+                'işlendiğini ',
+          ),
+          TextSpan(
+            text: 'Gizlilik ve KVKK Aydınlatma Metni',
+            style: link,
+            recognizer: _privacy,
+          ),
+          const TextSpan(text: '’nde okuyabilirsin.'),
+        ],
+      ),
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: AppColors.onSurfaceVariant,
+        height: 1.45,
+      ),
     );
   }
 }

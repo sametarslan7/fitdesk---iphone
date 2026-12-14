@@ -157,6 +157,82 @@ void main() {
     expect(find.text('Merhaba Ada!'), findsOneWidget);
   });
 
+  testWidgets('Apple ile giriş düğmesi Android ve webde görünmez', (
+    tester,
+  ) async {
+    useFakeBackend(user: null);
+    await launch(tester);
+    expect(find.text('Apple ile devam et'), findsNothing);
+    await tester.tap(find.text('Kayıt ol'));
+    await tester.pumpAndSettle();
+    expect(find.text('Apple ile devam et'), findsNothing);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets(
+    'iOS: Apple penceresi kapatılırsa kalınır, sonra Apple ile girilir',
+    (tester) async {
+      final auth = useFakeBackend(user: null)..appleCancels = true;
+      await launch(tester);
+      // Apple düğmesi Google'ın üstünde.
+      expect(
+        tester.getTopLeft(find.text('Apple ile devam et')).dy,
+        lessThan(tester.getTopLeft(find.text('Google ile devam et')).dy),
+      );
+
+      await tester.tap(find.text('Apple ile devam et'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+
+      auth.appleCancels = false;
+      await tester.tap(find.text('Apple ile devam et'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MainShell), findsOneWidget);
+      expect(find.text('Merhaba Ece!'), findsOneWidget);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+  );
+
+  testWidgets(
+    'iOS: kayıttan var olan Apple hesabına girilince uyarılır',
+    (tester) async {
+      useFakeBackend(user: null).appleAccountExists = true;
+      await launch(tester);
+      await tester.tap(find.text('Kayıt ol'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Apple ile devam et'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MainShell), findsOneWidget);
+      expect(
+        find.text('Bu Apple hesabıyla zaten bir hesabın vardı, giriş yapıldı.'),
+        findsOneWidget,
+      );
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+  );
+
+  for (final size in const [Size(320, 568), Size(1180, 820)]) {
+    testWidgets(
+      'iOS: Apple düğmesiyle giriş ve kayıt sayfası taşmaz '
+      '(${size.width.toInt()}x${size.height.toInt()})',
+      (tester) async {
+        useFakeBackend(user: null);
+        await launch(tester, size: size);
+        expect(find.text('Apple ile devam et'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(
+          find.text('Kayıt ol'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.tap(find.text('Kayıt ol'));
+        await tester.pumpAndSettle();
+        expect(find.byType(RegisterScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    );
+  }
+
   testWidgets('Şifremi unuttum sıfırlama bağlantısı gönderir', (tester) async {
     final auth = useFakeBackend(user: null);
     await launch(tester);

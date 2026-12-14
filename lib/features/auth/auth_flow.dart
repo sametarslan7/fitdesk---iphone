@@ -25,9 +25,10 @@ void showLogin(BuildContext context) {
 mixin AuthFormState<T extends StatefulWidget> on State<T> {
   bool busy = false;
   bool googleBusy = false;
+  bool appleBusy = false;
   String? error;
 
-  bool get anyBusy => busy || googleBusy;
+  bool get anyBusy => busy || googleBusy || appleBusy;
 
   /// Form hatalıysa önceki sunucu hatası da silinir; yoksa ekranda eski ve
   /// yeni hata birlikte kalır.
@@ -47,12 +48,19 @@ mixin AuthFormState<T extends StatefulWidget> on State<T> {
   Future<void> runAuth(
     Future<bool> Function() action, {
     bool google = false,
+    bool apple = false,
   }) async {
     if (anyBusy) return;
     FocusScope.of(context).unfocus();
     setState(() {
       error = null;
-      google ? googleBusy = true : busy = true;
+      if (google) {
+        googleBusy = true;
+      } else if (apple) {
+        appleBusy = true;
+      } else {
+        busy = true;
+      }
     });
     try {
       if (await action() && mounted) {
@@ -63,27 +71,49 @@ mixin AuthFormState<T extends StatefulWidget> on State<T> {
       error = e.message;
     }
     if (mounted) {
-      setState(() => busy = googleBusy = false);
+      setState(() => busy = googleBusy = appleBusy = false);
     }
   }
 
   /// [fromRegister]: kayıt sayfasından var olan hesaba girilirse kullanıcı
   /// yeniden kayıt olduğunu sanmasın diye uyarılır.
-  Future<void> signInWithGoogle({bool fromRegister = false}) =>
-      runAuth(() async {
-        final outcome = await AuthService.instance.signInWithGoogle();
-        if (fromRegister &&
-            outcome == GoogleSignInOutcome.existingAccount &&
-            mounted) {
-          // Uyarı uygulamaya geçildikten sonra da görünür kalır.
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Bu Google hesabıyla zaten bir hesabın vardı, giriş yapıldı.',
-              ),
-            ),
-          );
-        }
-        return outcome != GoogleSignInOutcome.canceled;
-      }, google: true);
+  Future<void> signInWithGoogle({bool fromRegister = false}) => runAuth(
+    () => _social(
+      AuthService.instance.signInWithGoogle,
+      'Google',
+      fromRegister: fromRegister,
+    ),
+    google: true,
+  );
+
+  Future<void> signInWithApple({bool fromRegister = false}) => runAuth(
+    () => _social(
+      AuthService.instance.signInWithApple,
+      'Apple',
+      fromRegister: fromRegister,
+    ),
+    apple: true,
+  );
+
+  Future<bool> _social(
+    Future<SocialSignInOutcome> Function() signIn,
+    String providerName, {
+    required bool fromRegister,
+  }) async {
+    final outcome = await signIn();
+    if (fromRegister &&
+        outcome == SocialSignInOutcome.existingAccount &&
+        mounted) {
+      // Uyarı uygulamaya geçildikten sonra da görünür kalır.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Bu $providerName hesabıyla zaten bir hesabın vardı, giriş '
+            'yapıldı.',
+          ),
+        ),
+      );
+    }
+    return outcome != SocialSignInOutcome.canceled;
+  }
 }

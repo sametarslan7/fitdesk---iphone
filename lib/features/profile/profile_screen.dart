@@ -10,6 +10,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_header.dart';
 import '../auth/auth_flow.dart';
+import '../legal/legal_document_screen.dart';
+import 'account_actions.dart';
 import 'setting_detail_screen.dart';
 import 'widgets/settings_group.dart';
 
@@ -240,6 +242,56 @@ class ProfileScreen extends StatelessWidget {
                     subtitle: AuthScope.userOf(context)?.email,
                     onTap: () => _confirmSignOut(context),
                   ),
+                  SettingsTile(
+                    icon: Icons.delete_outline_rounded,
+                    title: 'Hesabımı Sil',
+                    subtitle:
+                        'Hesabın ve egzersiz kayıtların kalıcı olarak '
+                        'silinir',
+                    trailing: const _Chevron(),
+                    onTap: () => deleteAccountFlow(context),
+                  ),
+                ],
+              ),
+            ],
+          );
+
+          void openLegal(LegalDocument document) =>
+              Navigator.of(context).push(LegalDocumentScreen.route(document));
+
+          final legal = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SettingsSectionTitle('YASAL & DESTEK'),
+              SettingsGroup(
+                children: [
+                  SettingsTile(
+                    icon: Icons.privacy_tip_outlined,
+                    title: 'Gizlilik Politikası ve KVKK',
+                    subtitle: 'Hangi verilerin nasıl işlendiği',
+                    trailing: const _Chevron(),
+                    onTap: () => openLegal(LegalDocument.privacy),
+                  ),
+                  SettingsTile(
+                    icon: Icons.description_outlined,
+                    title: 'Kullanım Koşulları',
+                    trailing: const _Chevron(),
+                    onTap: () => openLegal(LegalDocument.terms),
+                  ),
+                  SettingsTile(
+                    icon: Icons.health_and_safety_outlined,
+                    title: 'Sağlık Uyarısı',
+                    subtitle: 'Egzersizlere başlamadan önce oku',
+                    trailing: const _Chevron(),
+                    onTap: () => openLegal(LegalDocument.health),
+                  ),
+                  SettingsTile(
+                    icon: Icons.mail_outline_rounded,
+                    title: 'Bize Ulaşın',
+                    subtitle: supportEmail,
+                    trailing: const _Chevron(),
+                    onTap: () => contactSupport(context),
+                  ),
                 ],
               ),
             ],
@@ -267,6 +319,9 @@ class ProfileScreen extends StatelessWidget {
                             SizedBox(height: gap),
                             notifications,
                             SizedBox(height: gap),
+                            legal,
+                            SizedBox(height: gap),
+                            // Çıkış ve hesap silme en altta.
                             account,
                           ],
                         ),
@@ -285,6 +340,9 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(height: gap),
                   notifications,
                   SizedBox(height: gap),
+                  legal,
+                  SizedBox(height: gap),
+                  // Çıkış ve hesap silme en altta.
                   account,
                   SizedBox(height: gap),
                   footer,
@@ -685,6 +743,17 @@ class _DayToggle extends StatelessWidget {
   }
 }
 
+/// Başka bir sayfa açan satırların sağındaki ok.
+class _Chevron extends StatelessWidget {
+  const _Chevron();
+
+  @override
+  Widget build(BuildContext context) => const Icon(
+    Icons.chevron_right_rounded,
+    color: AppColors.onSurfaceVariant,
+  );
+}
+
 class _Footer extends StatelessWidget {
   const _Footer({required this.version, required this.intervalMinutes});
 
@@ -697,12 +766,31 @@ class _Footer extends StatelessWidget {
 
     return Column(
       children: [
-        Text(
-          'FitDesk v$version • Masa Başı Sağlık Asistanı',
-          textAlign: TextAlign.center,
-          style: textTheme.labelSmall?.copyWith(
-            color: AppColors.outline,
-            fontWeight: FontWeight.w400,
+        // Açık kaynak lisansları sürüm yazısından açılır (lisanslar
+        // uygulamada bulunmalı ama menüde yer kaplamasın).
+        Semantics(
+          button: true,
+          hint: 'Açık kaynak lisanslarını gösterir',
+          child: InkWell(
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            onTap: () => showLicensePage(
+              context: context,
+              useRootNavigator: true,
+              applicationName: 'FitDesk',
+              applicationVersion: version,
+              applicationLegalese: '© 2026 Samet Arslan',
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              child: Text(
+                'FitDesk v$version • Masa Başı Sağlık Asistanı',
+                textAlign: TextAlign.center,
+                style: textTheme.labelSmall?.copyWith(
+                  color: AppColors.outline,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 4),

@@ -27,6 +27,17 @@ class FakeAuthService implements AuthService {
   bool googleAccountExists = false;
   final resetEmails = <String>[];
 
+  bool appleCancels = false;
+
+  /// Apple hesabıyla daha önce girilmiş mi.
+  bool appleAccountExists = false;
+
+  static const appleUser = AppUser(
+    uid: 'apple-uid',
+    name: 'Ece Demir',
+    email: 'xyz123@privaterelay.appleid.com',
+  );
+
   void _set(AppUser? user) {
     _user = user;
     _changes.add(user);
@@ -64,8 +75,8 @@ class FakeAuthService implements AuthService {
   }
 
   @override
-  Future<GoogleSignInOutcome> signInWithGoogle() async {
-    if (googleCancels) return GoogleSignInOutcome.canceled;
+  Future<SocialSignInOutcome> signInWithGoogle() async {
+    if (googleCancels) return SocialSignInOutcome.canceled;
     _set(
       const AppUser(
         uid: 'google-uid',
@@ -76,8 +87,19 @@ class FakeAuthService implements AuthService {
     final existed = googleAccountExists;
     googleAccountExists = true;
     return existed
-        ? GoogleSignInOutcome.existingAccount
-        : GoogleSignInOutcome.newAccount;
+        ? SocialSignInOutcome.existingAccount
+        : SocialSignInOutcome.newAccount;
+  }
+
+  @override
+  Future<SocialSignInOutcome> signInWithApple() async {
+    if (appleCancels) return SocialSignInOutcome.canceled;
+    _set(appleUser);
+    final existed = appleAccountExists;
+    appleAccountExists = true;
+    return existed
+        ? SocialSignInOutcome.existingAccount
+        : SocialSignInOutcome.newAccount;
   }
 
   @override
@@ -85,6 +107,39 @@ class FakeAuthService implements AuthService {
 
   @override
   Future<void> signOut() async => _set(null);
+
+  /// Google ve Apple ile açılmış hesaplar şifresizdir.
+  @override
+  SignInMethod? get signInMethod => switch (_user) {
+    null => null,
+    final user when accounts.containsKey(user.email) => SignInMethod.password,
+    final user when user.uid == appleUser.uid => SignInMethod.apple,
+    _ => SignInMethod.google,
+  };
+
+  /// Silinen hesapların uid'leri.
+  final deletedUids = <String>[];
+
+  @override
+  Future<bool> reauthenticate({String? password}) async {
+    final user = _user;
+    if (user == null) throw const AuthException('Önce giriş yapmalısın.');
+    if (signInMethod == SignInMethod.google) return !googleCancels;
+    if (signInMethod == SignInMethod.apple) return !appleCancels;
+    if (accounts[user.email] != password) {
+      throw const AuthException('Şifre hatalı.');
+    }
+    return true;
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    final user = _user;
+    if (user == null) return;
+    accounts.remove(user.email);
+    deletedUids.add(user.uid);
+    _set(null);
+  }
 }
 
 /// Hesaplara göre ayrılmış, bellekte tutulan bulut kaydı.
@@ -120,6 +175,14 @@ class FakeActivityCloud implements ActivityCloud {
     }
     for (final watcher in _watchers) {
       watcher.add(_records.values.toList());
+    }
+  }
+
+  @override
+  Future<void> deleteAll() async {
+    _records.clear();
+    for (final watcher in _watchers) {
+      watcher.add(const []);
     }
   }
 }

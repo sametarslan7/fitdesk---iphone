@@ -7,6 +7,7 @@ abstract final class AppPrefs {
   static const _settingsKey = 'settings';
   static const _activityKey = 'activity_log';
   static const _breakSessionKey = 'break_session';
+  static const _healthNoticeAcceptedKey = 'health_notice_accepted';
 
   static Future<bool> isOnboardingCompleted() async {
     final prefs = await SharedPreferences.getInstance();
@@ -16,6 +17,17 @@ abstract final class AppPrefs {
   static Future<void> setOnboardingCompleted() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_onboardingCompletedKey, true);
+  }
+
+  /// İlk egzersizden önce gösterilen sağlık uyarısı onaylandı mı.
+  static Future<bool> isHealthNoticeAccepted() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_healthNoticeAcceptedKey) ?? false;
+  }
+
+  static Future<void> setHealthNoticeAccepted() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_healthNoticeAcceptedKey, true);
   }
 
   static Future<List<String>> favoriteExerciseIds() async {

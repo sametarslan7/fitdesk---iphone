@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 import '../../core/data/activity.dart';
 import '../../core/data/exercise_catalog.dart';
 import '../../core/layout/responsive.dart';
+import '../../core/storage/app_prefs.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/text_utils.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/tip_banner.dart';
+import '../legal/health_notice.dart';
 
 enum _Phase { info, countdown, active, done }
 
@@ -27,13 +29,21 @@ class ExerciseSessionScreen extends StatefulWidget {
   /// Başlıkta görünen seans adı ("Mola Egzersizi", "Boyun Serisi").
   final String title;
 
-  /// Alt menünün üstünde, tam ekran açılır.
+  /// Alt menünün üstünde, tam ekran açılır. İlk seferde önce sağlık uyarısı
+  /// gösterilir; onaylanmazsa seans açılmaz.
   static Future<void> open(
     BuildContext context,
     List<Exercise> exercises, {
     String title = 'Egzersiz',
-  }) {
-    return Navigator.of(context, rootNavigator: true).push(
+  }) async {
+    final navigator = Navigator.of(context, rootNavigator: true);
+    if (!await AppPrefs.isHealthNoticeAccepted()) {
+      if (!context.mounted) return;
+      final accepted = await showHealthNotice(context);
+      if (!accepted) return;
+      await AppPrefs.setHealthNoticeAccepted();
+    }
+    await navigator.push(
       MaterialPageRoute(
         fullscreenDialog: true,
         builder: (_) =>
