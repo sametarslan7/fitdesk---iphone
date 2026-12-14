@@ -1,0 +1,11 @@
+# Yerel (iOS/Android) başlatma ekranı: Flutter yüklenene kadar görünür, ardından
+# lib/features/splash/splash_screen.dart aynı zemin ve aynı logoyla devralır.
+# Görseller AppLogo(size: 120) widget'ından 4x çizildi (assets/splash/).
+# Yeniden üretmek için: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#F9FAF6"
+  image: assets/splash/splash_logo.png
+  android_12:
+    color: "#F9FAF6"
+    image: assets/splash/android12_mark.png
+  web: false

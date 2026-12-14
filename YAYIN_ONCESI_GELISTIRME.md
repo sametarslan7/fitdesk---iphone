@@ -70,7 +70,7 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
 - [x] **Uygulama simgesi** ✅ 2026-12-14: yazısız FitDesk logosu beyaz zemin üzerinde (assets/icon/, flutter_launcher_icons.yaml). Not: araç pbxproj'de ASSETCATALOG_..._EXTENSIONS değerini bozuyor, yeniden üretince o değişikliği geri al.
   - `flutter_launcher_icons` ile FitDesk logosundan üret.
   - iOS 1024×1024 simgesi şeffaf olmamalı.
-- [ ] **Açılış ekranı (splash)**: `flutter_native_splash` ile marka rengi + logo kullan, beyaz ekran kalmasın.
+- [x] **Açılış ekranı (splash)** ✅ 2026-12-14: flutter_native_splash (flutter_native_splash.yaml, assets/splash/); AppLogo'dan çizilmiş logo + #F9FAF6 zemin, uygulama içi açılışta yeşil hale yumuşakça belirir. Android 12+: yalnızca logo işareti.
 - [ ] **Ekran görüntüleri**
   - iOS: 6.9" (1320×2868) zorunlu, iPad desteği varsa 13" iPad.
   - Android: telefon ekran görüntüleri + 1024×500 öne çıkan görsel.

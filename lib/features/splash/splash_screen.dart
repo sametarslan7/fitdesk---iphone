@@ -55,13 +55,26 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    // Yerel başlatma ekranı (flutter_native_splash) düz AppColors.surface
+    // zeminde aynı logoyu gösterir; yeşil hale buradan yumuşakça belirir ki
+    // geçiş fark edilmesin.
     return Scaffold(
-      body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            radius: 0.9,
-            colors: [Color(0xFFDDF4E7), AppColors.surface],
+      backgroundColor: AppColors.surface,
+      body: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOut,
+        builder: (context, t, child) => DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: RadialGradient(
+              radius: 0.9,
+              colors: [
+                Color.lerp(AppColors.surface, const Color(0xFFDDF4E7), t)!,
+                AppColors.surface,
+              ],
+            ),
           ),
+          child: child,
         ),
         child: SafeArea(
           child: Column(
