@@ -35,6 +35,7 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
   - ✅ 2026-12-07: https://deskfit-2f20d.web.app/gizlilik ve uygulamada Profil > Yasal & Destek. Kalan: URL'yi iki mağazanın formuna gir.
   - Bir web sayfası hazırla: hangi veriler toplanıyor (e-posta, ad, egzersiz/mola kayıtları), Firebase'de saklanıyor, nasıl silinir. KVKK'ya da uygun olmalı.
   - Bağlantısını iki mağazaya da gir, uygulama içine de (profil/ayarlar) koy.
+- [x] **iOS 27 / UIScene yaşam döngüsü** ✅ 2026-12-14 — Xcode 27 ile derlenen uygulama sahne tanımı olmadan açılışta kapanıyordu; FlutterSceneDelegate'e geçildi, iPhone'da (iOS 27.2.1) Y1–Y37 cihaz testi geçti.
 - [ ] **iOS gizlilik manifesti** (`ios/Runner/PrivacyInfo.xcprivacy`)
   - Şu an yok. `shared_preferences` kullanıldığı için UserDefaults gerekçesi (CA92.1) belirtilmeli.
   - Firebase paketleri kendi manifestlerini getiriyor.
@@ -66,7 +67,7 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
 
 ## C. Görünüm ve mağaza materyali
 
-- [ ] **Uygulama simgesi**: Android ve iOS simgeleri hâlâ **Flutter'ın varsayılan simgesi**.
+- [x] **Uygulama simgesi** ✅ 2026-12-14: yazısız FitDesk logosu beyaz zemin üzerinde (assets/icon/, flutter_launcher_icons.yaml). Not: araç pbxproj'de ASSETCATALOG_..._EXTENSIONS değerini bozuyor, yeniden üretince o değişikliği geri al.
   - `flutter_launcher_icons` ile FitDesk logosundan üret.
   - iOS 1024×1024 simgesi şeffaf olmamalı.
 - [ ] **Açılış ekranı (splash)**: `flutter_native_splash` ile marka rengi + logo kullan, beyaz ekran kalmasın.
