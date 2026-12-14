@@ -36,7 +36,7 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
   - Bir web sayfası hazırla: hangi veriler toplanıyor (e-posta, ad, egzersiz/mola kayıtları), Firebase'de saklanıyor, nasıl silinir. KVKK'ya da uygun olmalı.
   - Bağlantısını iki mağazaya da gir, uygulama içine de (profil/ayarlar) koy.
 - [x] **iOS 27 / UIScene yaşam döngüsü** ✅ 2026-12-14 — Xcode 27 ile derlenen uygulama sahne tanımı olmadan açılışta kapanıyordu; FlutterSceneDelegate'e geçildi, iPhone'da (iOS 27.2.1) Y1–Y37 cihaz testi geçti.
-- [ ] **iOS gizlilik manifesti** (`ios/Runner/PrivacyInfo.xcprivacy`)
+- [x] **iOS gizlilik manifesti** (`ios/Runner/PrivacyInfo.xcprivacy`) ✅ 2026-12-14 — izleme yok; ad, e-posta, kullanıcı kimliği, egzersiz (Fitness) hesaba bağlı/uygulama işlevi; UserDefaults CA92.1. Xcode projesine Resources olarak eklendi. App Store Connect'teki "Uygulama Gizliliği" formu da bununla aynı doldurulmalı.
   - Şu an yok. `shared_preferences` kullanıldığı için UserDefaults gerekçesi (CA92.1) belirtilmeli.
   - Firebase paketleri kendi manifestlerini getiriyor.
 - [ ] **Android tam zamanlı alarm izni**
@@ -56,13 +56,13 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
   - Play App Signing'i aç.
 - [ ] **Android App Bundle**: Play Store'a `flutter build appbundle --release` ile `.aab` yükleniyor, APK değil.
 - [ ] **Hedef SDK**: Play'in güncel `targetSdk` şartını karşıla (2026 için API 35+). `flutter.targetSdkVersion` değerini doğrula.
-- [ ] **iOS imzalı derleme**
+- [x] **iOS imzalı derleme** ✅ 2026-12-14 workflow yazıldı: `ios-appstore` (imzalı IPA → TestFlight, build no = Codemagic `$BUILD_NUMBER`). Kalan: Apple hesabı açılınca App Store Connect API anahtarı (App Manager) oluştur, Codemagic'e "FitDesk ASC" adıyla ekle, App Store Connect'te `com.fitdesk.fitdesk` uygulama kaydını aç, ilk build'i çalıştır.
   - `codemagic.yaml` şu an sadece imzasız IPA üretiyor (Sideloadly için).
   - App Store Connect API anahtarıyla imzalı derleyip doğrudan TestFlight/App Store Connect'e gönderen yeni bir workflow ekle.
   - Sideload workflow'u kalsın.
 - [ ] **Bundle ID / applicationId**: İkisi de `com.fitdesk.fitdesk`. Mağazaya ilk yüklemeden sonra **değiştirilemez**, şimdi karar ver (ör. `com.fitdesk.app`).
   - Değiştirirsen Firebase'e yeni uygulama ekle ve `google-services.json` / `GoogleService-Info.plist` dosyalarını yenile.
-- [ ] **Şifreleme beyanı**: `Info.plist` içine `ITSAppUsesNonExemptEncryption = false` ekle. Her yüklemede sorulan soru böylece ortadan kalkar.
+- [x] **Şifreleme beyanı** ✅ 2026-12-14: `Info.plist` içine `ITSAppUsesNonExemptEncryption = false` ekle. Her yüklemede sorulan soru böylece ortadan kalkar.
 - [ ] **Sürüm numarası**: `pubspec.yaml` → `version: 1.0.0+1`. Her mağaza yüklemesinde build numarasını (`+N`) artır.
 
 ## C. Görünüm ve mağaza materyali
@@ -72,7 +72,7 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
   - iOS 1024×1024 simgesi şeffaf olmamalı.
 - [x] **Açılış ekranı (splash)** ✅ 2026-12-14: flutter_native_splash (flutter_native_splash.yaml, assets/splash/); AppLogo'dan çizilmiş logo + #F9FAF6 zemin, uygulama içi açılışta yeşil hale yumuşakça belirir. Android 12+: yalnızca logo işareti.
 - [ ] **Ekran görüntüleri**
-  - iOS: 6.9" (1320×2868) zorunlu, iPad desteği varsa 13" iPad.
+  - iOS: 6.9" (1320×2868) zorunlu. iPad desteği kapatıldı (2026-12-14, TARGETED_DEVICE_FAMILY = 1), iPad görüntüsü gerekmez.
   - Android: telefon ekran görüntüleri + 1024×500 öne çıkan görsel.
 - [ ] **Mağaza metinleri**: Ad, kısa açıklama (Play, 80 karakter), uzun açıklama, anahtar kelimeler (App Store, 100 karakter), destek e-postası/URL'si.
 - [ ] **Uygulamadaki yer tutucu veriler**: Tasarımdan kalan sahte metin/veri gerçek içerikle değiştirildi mi, kontrol et.

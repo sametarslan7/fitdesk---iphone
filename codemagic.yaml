@@ -30,3 +30,37 @@ workflows:
           zip -qry fitdesk.ipa Payload
     artifacts:
       - fitdesk.ipa
+
+  ios-appstore:
+    name: iOS App Store / TestFlight (imzalı)
+    # Önce Codemagic > Team settings > Integrations > Developer Portal'a
+    # App Store Connect API anahtarı "FitDesk ASC" adıyla eklenmeli.
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: FitDesk ASC
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.fitdesk.fitdesk
+    scripts:
+      - name: Paketleri indir
+        script: flutter pub get
+      - name: İmza profillerini projeye uygula
+        script: xcode-project use-profiles
+      - name: IPA derle (imzalı)
+        # Build numarası Codemagic'in bu workflow için artan sayacı:
+        # her yükleme otomatik olarak bir öncekinden büyük olur.
+        script: |
+          flutter build ipa --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
