@@ -39,7 +39,7 @@ Durum notları 2026-11-03 tarihli kod incelemesine dayanıyor.
 - [x] **iOS gizlilik manifesti** (`ios/Runner/PrivacyInfo.xcprivacy`) ✅ 2026-12-14 — izleme yok; ad, e-posta, kullanıcı kimliği, egzersiz (Fitness) hesaba bağlı/uygulama işlevi; UserDefaults CA92.1. Xcode projesine Resources olarak eklendi. App Store Connect'teki "Uygulama Gizliliği" formu da bununla aynı doldurulmalı.
   - Şu an yok. `shared_preferences` kullanıldığı için UserDefaults gerekçesi (CA92.1) belirtilmeli.
   - Firebase paketleri kendi manifestlerini getiriyor.
-- [ ] **Android tam zamanlı alarm izni**
+- [x] **Android tam zamanlı alarm izni** ✅ 2026-12-14 — `SCHEDULE_EXACT_ALARM` kaldırıldı, bildirimler her zaman `inexactAllowWhileIdle`. Birleşik manifestte izin yok (debug APK ile doğrulandı). `POST_NOTIFICATIONS` paketten geliyor, izin `requestNotificationsPermission()` ile çalışma anında isteniyor.
   - Manifest'te `SCHEDULE_EXACT_ALARM` var. Google Play bu izni yalnızca alarm/takvim uygulamalarına onaylıyor; mola hatırlatıcısı için reddedilebilir.
   - Ya **inexact** (yaklaşık zamanlı) bildirime geç, ya da izni kaldırıp `exactAllowWhileIdle` yerine `inexactAllowWhileIdle` kullan.
   - Android 13+ için bildirim izni (`POST_NOTIFICATIONS`) çalışma anında isteniyor mu, kontrol et.

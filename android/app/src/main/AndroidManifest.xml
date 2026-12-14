@@ -1,8 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Mola ve mesai hatırlatmaları: yeniden başlatınca kurulu bildirimler
-         geri yüklenir; kesin alarm izni varsa bildirimler tam zamanında gelir. -->
+         geri yüklenir. Kesin alarm izni (SCHEDULE_EXACT_ALARM) bilerek yok:
+         Google Play onu alarm/takvim uygulamalarına ayırıyor; hatırlatmalar
+         yaklaşık zamanlı (birkaç dakika sapabilir) kuruluyor. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
         android:label="FitDesk"
         android:name="${applicationName}"

@@ -110,7 +110,9 @@ class NotificationService {
         body: body,
         payload: payload,
         notificationDetails: _details(sound),
-        androidScheduleMode: await _scheduleMode(),
+        // Kesin alarm izni istenmiyor (Google Play kuralı); Android bildirimi
+        // pil tasarrufu modunda da gösterir ama birkaç dakika kaydırabilir.
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       );
     } catch (e) {
       debugPrint('Bildirim kurulamadı: $e');
@@ -133,19 +135,6 @@ class NotificationService {
     } catch (e) {
       debugPrint('Bildirimler iptal edilemedi: $e');
     }
-  }
-
-  /// Kesin alarm izni (Android 14+ varsayılan kapalı) yoksa birkaç dakika
-  /// gecikebilen zamanlamaya düşülür.
-  Future<AndroidScheduleMode> _scheduleMode() async {
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    final exact = await android?.canScheduleExactNotifications() ?? false;
-    return exact
-        ? AndroidScheduleMode.exactAllowWhileIdle
-        : AndroidScheduleMode.inexactAllowWhileIdle;
   }
 
   /// Android'de kanal sesi sonradan değişmediği için sesli ve sessiz iki
